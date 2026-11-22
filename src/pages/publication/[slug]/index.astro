@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import ArticleLayout from '../../../layouts/ArticleLayout.astro';
-import { publicationType, slugFromId } from '../../../lib/content';
+import { slugFromId } from '../../../lib/content';
 
 export async function getStaticPaths() {
   const publications = await getCollection('publications');
@@ -14,11 +14,6 @@ export async function getStaticPaths() {
 const { publication } = Astro.props;
 const { Content } = await render(publication);
 const slug = slugFromId(publication.id);
-const venue = (publication.data.publication || 'Independent preprint').replaceAll('*', '');
-const facts = [
-  { label: 'Type', value: publicationType(publication.data.publication_types[0]) },
-  { label: 'Venue / status', value: venue },
-];
 ---
 
 <ArticleLayout
@@ -27,7 +22,7 @@ const facts = [
   date={publication.data.date}
   authors={publication.data.authors}
   links={publication.data.links}
-  facts={facts}
+  facts={[{ label: 'Venue / status', value: publication.data.publication }]}
   citeUrl={`/publication/${slug}/cite.bib`}
   backUrl="/publication/"
   backLabel="All publications"

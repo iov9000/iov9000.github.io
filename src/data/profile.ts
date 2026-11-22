@@ -1,12 +1,14 @@
+export const trainingDistributionNoteUrl = '/post/training-distribution-as-optimization-variable/';
+const currentRole = 'Senior RL Research Engineer';
+
 export const profile = {
   name: 'Ivan Ovinnikov',
   firstName: 'Ivan',
   lastName: 'Ovinnikov',
-  role: 'Reinforcement Learning Engineer',
+  role: currentRole,
   headline: 'Reinforcement learning and learning from demonstrations under distribution shift',
   subtitle:
     'I work on reinforcement learning and learning from demonstrations, with a focus on robustness under distribution shift, reward learning, and curriculum learning.',
-  credentials: 'ETH Zürich PhD · Reinforcement learning and sequential decision-making',
   company: 'ANYbotics',
   location: 'Zürich, Switzerland',
   email: 'mailto:ivan.ovinnikov@gmail.com',
@@ -32,11 +34,11 @@ export const profile = {
     },
     {
       step: '03',
-      label: 'Emerging direction',
       title: 'Active task selection and experimental design',
-      question: 'What task or experiment should the learner encounter next?',
-      description: 'I am exploring how active learning and sequential experimental design can select informative tasks and environments based on current uncertainty and downstream goals.',
-      tags: ['Active learning', 'Task selection', 'Experimental design'],
+      question: 'Which new task would most improve the policy under a fixed rollout budget?',
+      description: 'Predictive Safety Curricula reallocates rollouts toward predicted failures within an existing curriculum. I am exploring how uncertainty and anticipated failure severity can guide an outer loop that selects tasks and generates new environments and curricula autonomously.',
+      noteUrl: trainingDistributionNoteUrl,
+      tags: ['Active task selection', 'Environment generation', 'Experimental design'],
     },
   ],
   socials: [
@@ -98,7 +100,7 @@ export const profile = {
   ],
   work: [
     {
-      position: 'ML Engineer — Reinforcement Learning',
+      position: currentRole,
       company: 'ANYbotics AG',
       url: 'https://www.anybotics.com/',
       start: '2024-10-01',

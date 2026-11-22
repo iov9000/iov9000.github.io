@@ -1,8 +1,9 @@
 ---
 title: Reward Learning under Distribution Shift
+cardSummary: Use demonstrator variation to regularize inverse RL and suppress spurious reward correlations that a downstream policy could exploit.
 summary: Uses variation across demonstrators as structural information to discourage reward features that fail under dynamics and nuisance shifts.
 status: Preprint
-highlight: Evaluated reward transfer across five MuJoCo tasks under dynamics interventions.
+highlight: 'Under a Walker2d body-mass shift, causal-invariance AIRL reached a mean ground-truth return of 4,163 versus −3 for unregularized AIRL.'
 date: 2024-09-12
 tags:
   - Imitation Learning
@@ -27,13 +28,13 @@ $$
 
 we treat each source as a separate environment. Expert identity changes the observed state–action distribution, while the meaning of task success is assumed to remain fixed. Source-specific predictors are therefore evidence of a spurious reward feature rather than a stable task feature.
 
-## Hypothesis
+## Claim
 
 Reward features that remain predictive across demonstrators transfer better under dynamics shift when those demonstrators vary nuisance factors while preserving task semantics.
 
 ## Method
 
-Let $\phi_\theta$ be a learned reward representation, $w$ a scalar predictor, and $\mathcal L_e$ the inverse-reinforcement-learning loss for source $e$. We regularize the representation with an invariant-risk penalty:
+Let $\phi_\theta$ be a learned reward representation, $w$ a linear predictor (a vector evaluated at $w = \mathbf{1}$ for vector features $\phi_\theta$, or a scalar $w = 1$ for a scalar reward head), and $\mathcal L_e$ the inverse-reinforcement-learning loss for source $e$. We regularize the representation with an invariant-risk penalty:
 
 $$
 \min_\theta
@@ -43,12 +44,12 @@ $$
 +
 \lambda
 \left\|
-\nabla_w \mathcal L_e(w\circ\phi_\theta)\big|_{w=1}
+\nabla_w \mathcal L_e(w^\top\phi_\theta)\big|_{w=\mathbf{1}}
 \right\|_2^2
 \right].
 $$
 
-The penalty tests whether the same predictor is locally optimal for every demonstration source. For maximum-entropy feature-matching IRL, this reduces to matching the learned feature expectations separately for each source:
+The penalty tests whether the same predictor is locally optimal for every demonstration source. For maximum-entropy feature-matching IRL with induced trajectory distribution $p_\theta(\xi) \propto \exp(\mathbf{1}^\top \phi_\theta(\xi))$, this reduces to matching the learned feature expectations separately for each source:
 
 $$
 D_e=
@@ -78,12 +79,29 @@ For a body-mass perturbation of $\epsilon=0.2$, the AIRL+CI reward produced mean
 
 The experiment separates two questions that held-out reward prediction can conflate: whether a reward fits demonstrations, and whether optimizing that reward still produces the intended behavior after a shift.
 
-## Failure modes
+## Limitations & Failure Modes
 
 The causal interpretation depends on a structural assumption: sources vary nuisance factors while preserving the task. If experts genuinely optimize different tasks, enforcing invariance can remove meaningful reward information.
 
 Regularization strength also matters. Too little leaves source-specific correlations intact; too much can suppress useful features whose relationship to behavior is not identical across sources. The method is therefore a practical inductive bias, not a guarantee of causal identification from arbitrary demonstrations.
 
-## Paper
+## Systems & Scale
 
-[Learning Causally Invariant Reward Functions from Diverse Demonstrations](https://arxiv.org/abs/2409.08012), Ovinnikov, Bykovets, and Buhmann, 2024.
+<dl class="systems-scale">
+  <div>
+    <dt>Framework &amp; simulation</dt>
+    <dd>CleanRL extension for policy training, with gridworld and MuJoCo experiments.</dd>
+  </div>
+  <div>
+    <dt>RL algorithm &amp; training budget</dt>
+    <dd>SAC for policy retraining under shifted dynamics. The reported transfer comparison uses one million training steps, five seeds, and ten evaluation rollouts.</dd>
+  </div>
+  <div>
+    <dt>Deployment &amp; hardware</dt>
+    <dd>Evaluated in simulation with interventions on dynamics and contact parameters.</dd>
+  </div>
+  <div>
+    <dt>Code &amp; artifacts</dt>
+    <dd><a href="https://arxiv.org/abs/2409.08012">Preprint</a> · <a href="/publication/ovinnikov-2024-learningcausallyinvariantreward/">Publication and citation</a></dd>
+  </div>
+</dl>

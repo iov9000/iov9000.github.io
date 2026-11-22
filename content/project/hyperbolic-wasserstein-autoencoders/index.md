@@ -1,5 +1,6 @@
 ---
 title: Hyperbolic Wasserstein Autoencoders
+cardSummary: Replace Euclidean latent spaces in Wasserstein autoencoders with the Poincaré ball to lower distortion on hierarchical and graph-structured data.
 summary: Generative modeling with Wasserstein autoencoders in hyperbolic latent spaces.
 status: Manuscript
 date: 2019-01-05
@@ -38,7 +39,7 @@ $$
 Here $q_\phi$ is the encoder distribution, $g_\theta$ the decoder, $p$ a hyperbolic prior, and $\operatorname{MMD}_k$ an aggregated-posterior penalty. A geodesic Laplacian kernel
 
 $$
-k(x,y)=\exp[-\lambda d_{\mathbb H}(x,y)]
+k(z,z')=\exp[-\lambda d_{\mathbb H}(z,z')]
 $$
 
 compares samples using the intrinsic hyperbolic distance; exponential maps, manifold sampling, and Riemannian optimization keep the relevant variables on the geometry.

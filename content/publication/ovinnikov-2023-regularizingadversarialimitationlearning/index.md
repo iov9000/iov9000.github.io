@@ -6,16 +6,14 @@ authors:
 date: '2023-08-17'
 publication_types:
 - paper-conference
-publication: 'ICML 2023 Workshop on Spurious Correlations, Invariance, and Stability'
+publication: ICML Workshop
 featured: true
 summary: Preprint studying causal-invariance regularization for adversarial imitation learning under environment variation.
 links:
 - name: arXiv
   url: https://arxiv.org/abs/2308.09189
-- name: URL
-  url: https://arxiv.org/abs/2308.09189
 ---
 
-**Status:** Workshop paper.
+Workshop on Spurious Correlations, Invariance, and Stability at ICML 2023.
 
-**Summary:** Studies causal-invariance regularization for adversarial imitation learning under environment variation.
+Studies causal-invariance regularization for adversarial imitation learning under environment variation.

@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { formatDate, publicationType, slugFromId } from '../lib/content';
+import { formatDate, slugFromId } from '../lib/content';
 
 const { entry } = Astro.props;
 const slug = slugFromId(entry.id);
@@ -13,7 +13,7 @@ const preferredLink = entry.data.links.find((link: { name: string; url: string }
   <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date, { day: undefined })}</time>
   <div>
     <h3><a href={`/publication/${slug}/`}>{entry.data.title}</a></h3>
-    <p>{entry.data.publication || publicationType(entry.data.publication_types[0])} · {entry.data.authors.join(', ')}</p>
+    <p>{entry.data.publication} · {entry.data.authors.join(', ')}</p>
   </div>
   <div class="row-actions">
     {preferredLink && (

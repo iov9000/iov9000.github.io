@@ -15,6 +15,4 @@ links:
   url: https://openreview.net/forum?id=8rN439jpkT
 ---
 
-**Status:** Research manuscript; the linked ICLR 2024 submission was withdrawn.
-
-**Summary:** Explores sliced-Wasserstein objectives for imitation learning by matching expert and policy occupancy distributions.
+Explores sliced-Wasserstein objectives for imitation learning by matching expert and policy occupancy distributions.

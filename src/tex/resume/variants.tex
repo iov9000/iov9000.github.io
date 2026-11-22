@@ -174,7 +174,59 @@
 
 % Public default: broad research identity with the current PSC evidence.
 % The pre-PSC default remains reproducible through the default_legacy variant.
-\cvapplyvariant{default}{\cvmainbase}
+\newcommand{\cvdefaultbase}{%
+  \cvmainbase
+  \renewcommand{\CVSummary}{Research scientist in reinforcement, imitation, and reward learning, focusing on curriculum learning and generalization under distribution shift. My work examines how the allocation and structure of training experience affect learned behavior, from learning from demonstrations to robust policy learning across heterogeneous environments and dynamics, including rare or safety-critical conditions. I combine algorithm development with large-scale GPU experimentation, systematic empirical evaluation, and deployment on physical robotic systems.}
+  \renewcommand{\CVSkillTwo}{Diffusion \;\textbar\; flow matching \;\textbar\; VAE \;\textbar\; GAN \;\textbar\; contrastive learning}
+  \renewcommand{\CVAnyTwo}{Developed and deployed reinforcement-learning locomotion policies for industrial quadruped robots, including privileged teacher–student distillation, sim-to-real evaluation, and hardware validation.}
+  \renewcommand{\CVAnyThree}{Built scalable RL training and evaluation infrastructure, enabling reproducible experiments, systematic ablations, and robustness testing across simulation environments.}
+}
+
+\newcommand{\cvdefault}{\cvdefaultbase
+  \renewcommand{\CVSkillOneLabel}{Learning methods}
+  \renewcommand{\CVSkillOne}{Reinforcement learning \;\textbar\; imitation learning \;\textbar\; inverse RL \;\textbar\; curriculum learning}
+  \renewcommand{\CVSkillTwoLabel}{Generative modeling}
+  \renewcommand{\CVSkillTwo}{Diffusion models \;\textbar\; flow matching \;\textbar\; VAE \;\textbar\; GAN \;\textbar\; optimal transport \;\textbar\; variational inference}
+  \renewcommand{\CVSkillThreeLabel}{Software \& compute}
+  \renewcommand{\CVSkillThree}{Python \;\textbar\; C++ \;\textbar\; PyTorch \;\textbar\; JAX \;\textbar\; GPU-parallel training}
+  \renewcommand{\CVProgrammingLabel}{Robotics}
+  \renewcommand{\CVProgrammingSkills}{Isaac Sim/IsaacLab \;\textbar\; MuJoCo \;\textbar\; ROS \;\textbar\; environment design \;\textbar\; distillation \;\textbar\; sim-to-real}
+}
+
+\cvapplyvariant{default}{\cvdefault}
+
+% Google recruiter screen: three targeted edits to the current public default.
+\cvapplyvariant{google}{\cvdefault
+  \renewcommand{\CVHeadline}{MACHINE LEARNING ENGINEER {\enskip\cdotp\enskip} REINFORCEMENT LEARNING {\enskip\cdotp\enskip} APPLIED ML RESEARCH}
+  \renewcommand{\CVSummary}{Machine learning engineer and researcher with a PhD in Computer Science from ETH Zürich. Experience developing, training, evaluating, and deploying deep learning models, with a focus on reinforcement learning, imitation learning, and robust learning under distribution shift. Combines algorithm development, GPU-scale experimentation, systematic empirical evaluation, and deployment on physical robotic systems.}
+  \renewcommand{\CVSkillThree}{Python \;\textbar\; C++ \;\textbar\; PyTorch \;\textbar\; GPU-parallel training}
+}
+
+% Current default CV with an alternative skills section.
+\cvapplyvariant{default_skills}{\cvdefaultbase
+  \renewcommand{\CVSkillOneLabel}{Learning methods}
+  \renewcommand{\CVSkillOne}{Reinforcement learning \;\textbar\; imitation learning \;\textbar\; inverse RL \;\textbar\; reward learning \;\textbar\; curriculum learning}
+  \renewcommand{\CVSkillTwoLabel}{Generative modeling}
+  \renewcommand{\CVSkillTwo}{Diffusion models \;\textbar\; flow matching \;\textbar\; variational inference \;\textbar\; VAEs \;\textbar\; GANs}
+  \renewcommand{\CVSkillThreeLabel}{Mathematical methods}
+  \renewcommand{\CVSkillThree}{Optimal transport \;\textbar\; Wasserstein distances \;\textbar\; distribution matching}
+  \renewcommand{\CVSkillFourLabel}{ML \& robotics}
+  \renewcommand{\CVSkillFour}{PyTorch, JAX \;\textbar\; Isaac Sim/IsaacLab, MuJoCo, ROS/ROS 2 \;\textbar\; GPU-parallel training \;\textbar\; sim-to-real transfer}
+  \renewcommand{\CVProgrammingSkills}{Python \;\textbar\; C++}
+}
+
+% Project Prometheus Zürich: minimal fork of the October 2026 main CV.
+\cvapplyvariant{prometheus}{\cvmainbase
+  \renewcommand{\CVSummary}{Research scientist developing methods for learning robust policies from demonstrations and interaction. My work spans imitation and reward learning, adaptive experience allocation, and generalization under distribution shift. I combine algorithm development with large-scale GPU-based RL training, controlled empirical evaluation, and deployment on physical robots.}
+  \renewcommand{\CVAnyOne}{Originated and led \PSCShortName{} from formulation to production deployment: a distributional safety critic \mbox{prioritizes} terrain contexts and randomized events, changing the training distribution while preserving the PPO objective. On \mbox{ANYmal-D} hardware, reduced shank-contact-positive crossings from 29.0\% to 10.7\% (63\% relative reduction versus the learning-progress curriculum; three matched training seeds).}
+  \renewcommand{\CVAnyThree}{Built reproducible PPO training and evaluation pipelines in IsaacLab for GPU-parallel simulation, multi-seed ablations, robustness studies, and sim-to-real policy comparisons.}
+  % Preserve the supplied review statuses; link only verified PDF endpoints.
+  \renewcommand{\PSCLink}{https://arxiv.org/pdf/2609.37070}
+  \let\CVPublicationTwo\CVPublicationFour
+  \renewcommand{\CVPublicationThree}{\href{https://arxiv.org/pdf/2409.08012}{\CIRLPublication}}
+  \renewcommand{\CVPublicationFour}{\href{https://link.springer.com/content/pdf/10.1007/s11548-024-03116-z.pdf}{\FASTRLPublication}}
+  \renewcommand{\CVPublicationFive}{\href{https://arxiv.org/pdf/1901.01427}{\WAEPublication}}
+}
 
 % Mistral: current main CV with only the headline changed.
 \cvapplyvariant{mistral}{\cvmainbase
@@ -187,6 +239,9 @@
   \renewcommand{\CVSummary}{PhD computer scientist specializing in reinforcement learning, imitation learning, and robust policy optimization. Developed methods for learning from demonstrations, distribution matching, and adaptive allocation of training experience under environment and dynamics shifts. Experienced in large-scale GPU policy training, sim-to-real transfer, and deployment of learned control policies on physical robots, combining algorithm development with systematic evaluation and hardware validation.}
   \renewcommand{\CVAnyTwo}{Trained and deployed PPO-based locomotion policies using Isaac Lab, including teacher–student policy distillation, with systematic sim-to-real evaluation and hardware validation.}
 }
+
+% Separate RL Manipulation version with evidence-specific result wording.
+\cvapplyvariant{rivr_rl_manipulation}{\input{resume/rivr_rl_manipulation.tex}}
 
 % Enact: minimal tailoring of the main CV, reusing the RIVR policy-training record.
 \cvapplyvariant{enact}{\cvmainbase

@@ -1,10 +1,10 @@
 ---
 title: Predictive Safety Curricula for Robust Legged Locomotion
 cardTitle: Predictive Safety Curricula
-cardSummary: Adaptive allocation of RL training experience using predictions of future safety cost. Evaluated in controlled simulation and physical-system deployment.
+cardSummary: Optimize the training distribution under a fixed interaction budget. A distributional safety critic prioritizes context sampling and event replay to reduce rare, consequential failures.
 summary: Predictive Safety Curricula (PSC) is an adaptive curriculum-learning method for reinforcement learning that reallocates training experience using predictions of future safety cost.
 status: Preprint
-highlight: 63% lower shank-collision incidence on ANYmal-D hardware across three matched training seeds.
+highlight: 22.3% lower failure rate in hard-terrain simulation, 63% lower ANYmal-D shank-collision incidence across three matched seeds, and 33 to 0 collision-positive production stair trials.
 date: 2026-09-29
 tags:
   - Reinforcement Learning
@@ -24,15 +24,15 @@ links:
     url: https://www.anybotics.com/news/superior-robot-mobility-where-ai-meets-the-real-world/
 ---
 
-PSC studies the allocation of training experience under a fixed interaction budget. In locomotion, this means selecting the terrain, commands, and randomized environmental conditions that generate subsequent policy rollouts. Predictions of future safety cost provide an allocation signal for addressing rare but consequential failures.
-
-The method treats the training distribution as an adaptive component of reinforcement learning, with experience allocation changing alongside the policy.
-
-## Main intuition
+## Problem
 
 Consider two stair configurations with similar completion rates. On one, the robot walks cleanly; on the other, it occasionally strikes its lower leg against a step. The configurations have similar task performance but different contact outcomes. Additional practice with the second configuration exposes the policy to the geometry associated with these collisions.
 
-This motivates treating the allocation of training experience as a research variable: which situations the robot encounters, how frequently they are sampled, and how their relevance changes during learning. PSC uses a learned safety model to concentrate experience on conditions associated with elevated predicted risk.
+Once completion rates saturate, a learning-progress curriculum has little signal for allocating a fixed interaction budget to these rare failures.
+
+## Claim
+
+Predicting future safety cost from policy rollouts lets PSC concentrate experience on conditions with elevated risk. The comparisons hold the task reward, policy architecture, and interaction budget fixed while changing where the policy trains.
 
 ## Method
 
@@ -47,7 +47,7 @@ PSC computes an upper-tail risk statistic from the predicted distribution of dis
 
 The sampling distribution combines risk-based priorities with uniform exploration, coverage, and time since a context was last visited. Policy learning uses the original task reward and PPO objective. The safety critic operates during training and is discarded for deployment. The [method section](https://arxiv.org/html/2609.37070v1#S2) gives the critic objective and allocation rules.
 
-## Results
+## Evidence
 
 Controlled simulation experiments matched policy architecture, reward, and interaction and optimization budgets across curricula.
 
@@ -65,16 +65,40 @@ In the ANYmal-D benchmark, PSC achieved the highest mean success in each of six 
 
 PSC also improved mean success in the production stair-climbing training stack. The [experiments section](https://arxiv.org/html/2609.37070v1#S3) reports the evaluation protocols, per-condition results, and ablations.
 
+In the ablations, predictive upper-tail priorities yielded higher mean success than predictive mean or empirical tail priorities, with variation across training seeds.
+
 ## Relation to learning-progress curricula
 
 Learning-progress curricula use changes in task performance to allocate experience. PSC uses predicted future safety cost. These signals capture different aspects of policy behavior: competence acquisition and anticipated safety outcomes.
 
 PSC operates within the support defined by a capability curriculum. Terrain progression determines the available conditions, and predictive safety scores determine their relative sampling frequency. This separates the expansion of task difficulty from the allocation of experience within the current support.
 
-## Discussion
+## Limitations & Failure Modes
 
-The safety-cost definition and environment parameterization specify the outcomes and conditions that guide allocation. On ANYmal-D hardware, lower shank-collision incidence was accompanied by more foot scuffs than under learning-progress sampling. Foot scuffs were absent from the safety cost, illustrating how the choice of cost shapes the resulting contact behavior.
+- **Safety-critic calibration.** The policy changes the distribution of states and future costs as it learns. When the critic lags, upper-tail priorities can keep directing rollouts toward risks the policy has already learned to handle.
+- **Replay staleness and overhead.** Replaying stored environment settings produces fresh trajectories. The scores attached to stored events can age as the policy changes. Maintaining the event store and updating the critic add work per training iteration.
+- **Risk allocation and capability.** Persistent emphasis on a few hazards can reduce practice on nominal terrain and slow capability acquisition. PSC keeps difficulty progression under the base curriculum and mixes risk priorities with coverage and uniform exploration. The production stair study observed comparable mean traversal speeds under its tested allocation.
+- **Safety-cost coverage.** On ANYmal-D hardware, lower shank-collision incidence was accompanied by more foot scuffs than under learning-progress sampling. Foot scuffs were absent from the safety cost, illustrating how the cost definition shapes contact behavior.
 
-Ablations yielded higher mean success with predictive upper-tail priorities than with predictive mean or empirical tail priorities, with variation across training seeds. These results motivate further study of the relationship between safety-cost design, predictive estimation, and experience allocation. Extensions include modeling multiple safety outcomes and generating new training conditions from predicted policy weaknesses.
+## Systems & Scale
 
-[Read the paper](https://arxiv.org/abs/2609.37070) · [Publication and citation](/publication/ovinnikov-2026-predictive-safety-curricula/)
+<dl class="systems-scale">
+  <div>
+    <dt>Framework &amp; simulation</dt>
+    <dd>Isaac Lab for GPU-parallel locomotion simulation.</dd>
+  </div>
+  <div>
+    <dt>RL algorithm &amp; training budget</dt>
+    <dd>PPO with a fixed interaction budget across curricula. The controlled ANYmal-D benchmark used 8,192 parallel environments and six training seeds. The hardware comparison used three matched training seeds.</dd>
+  </div>
+  <div>
+    <dt>Deployment &amp; hardware</dt>
+    <dd>Controlled evaluation on ANYmal-D and separate production stair trials. The deployed policy runs without the training-time safety critic.</dd>
+  </div>
+  <div>
+    <dt>Code &amp; artifacts</dt>
+    <dd><a href="https://arxiv.org/abs/2609.37070">Preprint</a> · <a href="/publication/ovinnikov-2026-predictive-safety-curricula/">Publication and citation</a></dd>
+  </div>
+</dl>
+
+[Read the research note on training-distribution optimization](/post/training-distribution-as-optimization-variable/)

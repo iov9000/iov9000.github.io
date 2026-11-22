@@ -1,5 +1,6 @@
 ---
 title: "FASTRL: Reinforcement Learning in Surgical Digital Twins"
+cardSummary: Turn arthroscopic simulator exercises into RL benchmarks and train policies, learned rewards, and value functions for fine-grained procedural skill assessment.
 summary: Peer-reviewed work on reinforcement-learning benchmarks and assistance policies in surgical digital-twin environments.
 status: Published
 highlight: Peer-reviewed benchmark and assistance-policy study in surgical digital twins.
@@ -32,11 +33,11 @@ Representing a simulator exercise as a sequential decision process allows polici
 
 FASTRL adapts three Fundamentals of Arthroscopic Surgery Training exercises—ImageCentring, Periscoping, and TraceLines—to reinforcement learning. Policies are trained with handcrafted objectives, while GAIL- and AIRL-based formulations learn from demonstrations.
 
-For a learned reward $r_\psi$, the value function
+For a learned reward $r_\psi$ and policy $\pi$, the value function
 
 $$
 V_\phi(s_t)\approx
-\mathbb E\!\left[
+\mathbb E_\pi\!\left[
 \sum_{k=0}^{T-t}\gamma^k r_\psi(s_{t+k},a_{t+k})
 \mid s_t
 \right]

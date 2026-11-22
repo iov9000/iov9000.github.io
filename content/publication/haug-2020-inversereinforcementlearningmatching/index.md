@@ -7,14 +7,11 @@ authors:
 date: '2020-11-18'
 publication_types:
 - manuscript
+publication: arXiv preprint
 summary: Preprint studying inverse reinforcement learning through matching optimality profiles instead of directly imitating trajectories.
 links:
 - name: arXiv
   url: https://arxiv.org/abs/2011.09264
-- name: URL
-  url: https://arxiv.org/abs/2011.09264
 ---
 
-**Status:** Preprint.
-
-**Summary:** Studies inverse reinforcement learning through matching optimality profiles instead of directly imitating trajectories.
+Studies inverse reinforcement learning through matching optimality profiles instead of directly imitating trajectories.

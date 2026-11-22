@@ -2,11 +2,10 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import { trainingDistributionNoteUrl } from '../../data/profile';
 import { slugFromId, sortNewest } from '../../lib/content';
 
-const projects = sortNewest((await getCollection('projects')).filter((entry) =>
-  !entry.data.draft && slugFromId(entry.id) !== 'viq-simplevla-rl'
-));
+const projects = sortNewest((await getCollection('projects')).filter((entry) => !entry.data.draft));
 const projectPriority = [
   'quadruped-locomotion',
   'causally-invariant-reward-learning',
@@ -27,5 +26,8 @@ const orderedProjects = [...projects].sort((left, right) => {
     <h1 class="page-title">Selected work</h1>
     <p class="page-lead">Work on imitation and reward learning, curriculum learning, environment design, and robust learning under distribution shift.</p>
   </section>
-  <section class="container"><div class="card-grid">{orderedProjects.map((project) => <ProjectCard entry={project} />)}</div></section>
+  <section class="container">
+    <div class="card-grid">{orderedProjects.map((project) => <ProjectCard entry={project} />)}</div>
+    <p><a class="text-link" href={trainingDistributionNoteUrl}>Research note on optimizing the training distribution</a></p>
+  </section>
 </BaseLayout>

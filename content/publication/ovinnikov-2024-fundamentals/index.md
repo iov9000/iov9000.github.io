@@ -9,7 +9,7 @@ authors:
 date: '2024-04-29'
 publication_types:
 - article-journal
-publication: '*International Journal of Computer Assisted Radiology and Surgery*'
+publication: IJCARS
 featured: true
 summary: Peer-reviewed IJCARS article introducing a reinforcement-learning framework for surgical digital-twin environments and assistance-policy learning.
 links:
@@ -19,6 +19,6 @@ links:
   url: https://link.springer.com/article/10.1007/s11548-024-03116-z
 ---
 
-**Status:** Peer-reviewed journal article.
+Published in the International Journal of Computer Assisted Radiology and Surgery.
 
-**Summary:** Introduces a reinforcement-learning framework for surgical digital-twin environments and assistance-policy learning.
+Introduces a reinforcement-learning framework for surgical digital-twin environments and assistance-policy learning.
