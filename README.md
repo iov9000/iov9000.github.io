@@ -38,10 +38,10 @@ artifacts with:
 npm run build:cv
 ```
 
-The default CV is written to `static/uploads/resume.pdf`. Employer-specific PDFs
-are written to `artifacts/cv/`. The `artifacts/` directory is gitignored and sits
-outside both `static/` and the deployed `dist/` directory, so tailored CVs never
-become website links automatically.
+The public CV uses the microAGI research scientist version and is written to
+`static/uploads/resume.pdf`. `make cv-microagi` also saves a named copy to
+`artifacts/cv/`. Employer-specific PDFs are written to the same gitignored
+directory outside `static/` and the deployed `dist/` directory.
 
 Build either output independently with:
 
@@ -57,8 +57,8 @@ The Makefile also exposes one deterministic target per role: `cv-openai`,
 `cv-apple-posttraining`, `cv-apple-posttraining-rs`, `cv-anthropic`,
 `cv-odyssey`, `cv-normal`, and `cv-meta`. Odyssey uses one consolidated CV at
 `artifacts/cv/Ivan_Ovinnikov_CV_Odyssey.pdf`; the four former Odyssey commands
-are compatibility aliases for that same artifact. The previous public
-default remains reproducible with `cv-default-legacy`.
+are compatibility aliases for that same artifact. `cv-default-legacy` builds
+the earlier CV that predates Predictive Safety Curricula.
 
 Run the repeatable one-page and ATS text-extraction checks with:
 

@@ -4,14 +4,15 @@
 % https://github.com/posquit0/Awesome-CV
 
 % Variant entry points may define this before loading the shared document.
-\providecommand{\cvvariant}{default}
+\providecommand{\cvvariant}{microagi}
+\providecommand{\cvfontpath}{fonts/}
 
 %%%%%%%%% CUSTOMIZATION %%%%%%%%%%%%%%
 
 \documentclass[11pt, a4paper]{awesome-cv}
 % --- Use the bundled Roboto files everywhere (body + headers) ---
 \setmainfont{Roboto}[
-  Path=fonts/,
+  Path=\cvfontpath,
   Extension=.ttf,
   UprightFont=*-Regular,
   ItalicFont=*-Italic,
@@ -22,7 +23,7 @@
   FontFace={l}{sl}{Font=*-LightItalic},
 ]
 \setsansfont{Roboto}[
-  Path=fonts/,
+  Path=\cvfontpath,
   Extension=.ttf,
   UprightFont=*-Regular,
   ItalicFont=*-Italic,
@@ -76,7 +77,7 @@
 \fi
 
 % Fonts directory (Awesome-CV expects fonts/ to exist)
-\fontdir[fonts/]
+\fontdir[\cvfontpath]
 
 % Color theme
 %\colorlet{awesome}{awesome-concrete}

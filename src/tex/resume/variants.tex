@@ -129,7 +129,7 @@
 }
 
 % Current main CV. Role forks may apply this projection first and then make
-% narrowly scoped overrides so the public default remains the source of truth.
+% narrowly scoped overrides.
 \newcommand{\cvmainbase}{%
   \renewcommand{\CVHeadline}{RESEARCH SCIENTIST {\enskip\cdotp\enskip} REINFORCEMENT LEARNING {\enskip\cdotp\enskip} SEQUENTIAL DECISION-MAKING {\enskip\cdotp\enskip} ROBOT LEARNING}
   \renewcommand{\CVSummary}{Research scientist in reinforcement, imitation, and reward learning, studying curriculum learning, adaptive data and task selection, and generalization under distribution shift in sequential decision-making. My work focuses on how the allocation and structure of training experience affect learned behavior, from learning from demonstrations to robust policy learning across heterogeneous environments and dynamics, including rare or safety-critical conditions. I combine algorithm development with large-scale GPU experimentation, systematic empirical evaluation, and deployment on physical robotic systems.}
@@ -172,8 +172,7 @@
   \CVSkillsBeforeResearchtrue
 }
 
-% Public default: broad research identity with the current PSC evidence.
-% The pre-PSC default remains reproducible through the default_legacy variant.
+% Shared base for the previous public default and its role variants.
 \newcommand{\cvdefaultbase}{%
   \cvmainbase
   \renewcommand{\CVSummary}{Research scientist in reinforcement, imitation, and reward learning, focusing on curriculum learning and generalization under distribution shift. My work examines how the allocation and structure of training experience affect learned behavior, from learning from demonstrations to robust policy learning across heterogeneous environments and dynamics, including rare or safety-critical conditions. I combine algorithm development with large-scale GPU experimentation, systematic empirical evaluation, and deployment on physical robotic systems.}
@@ -194,6 +193,7 @@
 }
 
 \cvapplyvariant{default}{\cvdefault}
+\cvapplyvariant{microagi}{\cvdefault\input{resume/microagi.tex}}
 
 % Google recruiter screen: three targeted edits to the current public default.
 \cvapplyvariant{google}{\cvdefault

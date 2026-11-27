@@ -3,7 +3,7 @@ title: Reward Learning under Distribution Shift
 cardSummary: Use demonstrator variation to regularize inverse RL and suppress spurious reward correlations that a downstream policy could exploit.
 summary: Uses variation across demonstrators as structural information to discourage reward features that fail under dynamics and nuisance shifts.
 status: Preprint
-highlight: 'Under a Walker2d body-mass shift, causal-invariance AIRL reached a mean ground-truth return of 4,163 versus −3 for unregularized AIRL.'
+highlight: Improved reward transfer under dynamics shifts across multiple inverse RL methods.
 date: 2024-09-12
 tags:
   - Imitation Learning
