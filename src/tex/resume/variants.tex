@@ -193,7 +193,41 @@
 }
 
 \cvapplyvariant{default}{\cvdefault}
-\cvapplyvariant{microagi}{\cvdefault\input{resume/microagi.tex}}
+
+% Research-scientist CV used for the public download and the microAGI application.
+\cvapplyvariant{microagi}{\cvdefault
+  \renewcommand{\CVHeadline}{RESEARCH SCIENTIST {\enskip\cdotp\enskip} REINFORCEMENT LEARNING {\enskip\cdotp\enskip} ADAPTIVE DATA ALLOCATION {\enskip\cdotp\enskip} ROBOT LEARNING}
+  \renewcommand{\CVSummary}{Research scientist specializing in reinforcement learning, imitation learning, and reward learning, with a focus on adaptive experience allocation, policy optimization, and generalization under distribution shift. I combine principled algorithm development with large-scale GPU experimentation and rigorous empirical evaluation, spanning foundation model post-training and sim-to-real robotic learning.}
+
+  \renewcommand{\CVAnyOne}{Originated and led \PSCShortName{} from research to deployment. A distributional safety critic prioritizes rare, high-risk conditions, reducing undesired shank contacts by \PSCRelativeResult{} in repeated \mbox{ANYmal-D} hardware evaluations.}
+  \renewcommand{\CVAnyTwo}{Developed and deployed PPO locomotion policies for industrial quadrupeds, including privileged teacher–student distillation, sim-to-real evaluation, and hardware validation.}
+  \renewcommand{\CVAnyThree}{Developed GPU-parallel RL training environments and reproducible evaluation pipelines in IsaacLab, including randomized task conditions, rare-event robustness studies, and multi-seed policy comparisons.}
+  \renewcommand{\CVAnyFour}{Secured and led a EuroHPC allocation of \EuroHPCAllocation{} for RL robustness and curriculum learning.}
+  \renewcommand{\CVAnyFive}{Developing shared visual feature extraction using frozen DINOv3 and DeFM encoders for navigation and locomotion policies.}
+
+  \newcommand{\CVIndependentTitle}{RL Post-Training}
+  \newcommand{\CVIndependentResearch}{Investigated adaptive task allocation and verifier feedback in GRPO-based LLM post-training through controlled experiments on learning efficiency, generalization, and reward exploitation.}
+  \newcommand{\CVIndependentResearchTwo}{Investigating online RL post-training of SmolVLA’s flow-matching action expert in LIBERO, with an emphasis on adaptive rollout allocation.}
+
+  \renewcommand{\CVETHOne}{Developed inverse-RL methods for learning causally invariant reward functions from heterogeneous demonstrations across environment and dynamics shifts (CI-IRL).}
+  \renewcommand{\CVETHTwo}{Developed generalized sliced-Wasserstein distribution-matching objectives for imitation learning under dynamics variation (SWIL).}
+  \renewcommand{\CVETHThree}{Designed and implemented an arthroscopic navigation and manipulation RL benchmark, including simulation environments, task definitions, learning from human demonstrations, and policy evaluation.}
+
+  \renewcommand{\CVDisneyOne}{Extended sequence-to-sequence models with structured variational inference and explored hyperbolic Wasserstein autoencoders for hierarchical representations.}
+  \renewcommand{\CVDisneyTwo}{}
+
+  \CVIncludeLanguagesfalse
+  \renewcommand{\CVSkillOne}{PPO \;\textbar\; GRPO \;\textbar\; RLVR \;\textbar\; curriculum learning \;\textbar\; imitation learning \;\textbar\; policy distillation}
+  \renewcommand{\CVSkillTwoLabel}{Generative \& visual models}
+  \renewcommand{\CVSkillTwo}{Flow matching \;\textbar\; diffusion models \;\textbar\; DINOv3 \;\textbar\; DeFM}
+  \renewcommand{\CVSkillFourLabel}{Robotics}
+  \renewcommand{\CVSkillFour}{Isaac Sim/IsaacLab \;\textbar\; MuJoCo \;\textbar\; ROS \;\textbar\; sim-to-real}
+  \renewcommand{\CVProgrammingLabel}{Evaluation}
+  \renewcommand{\CVProgrammingSkills}{Controlled ablations \;\textbar\; held-out evaluation \;\textbar\; multi-seed experiments}
+
+  \renewcommand{\CVPublicationThree}{\href{https://arxiv.org/abs/2409.08012}{\CIRLPublication}}
+  \renewcommand{\CVPublicationFive}{\href{https://arxiv.org/abs/1901.01427}{\WAEPublication}}
+}
 
 % Google recruiter screen: three targeted edits to the current public default.
 \cvapplyvariant{google}{\cvdefault
