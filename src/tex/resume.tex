@@ -3,8 +3,6 @@
 % Awesome CV LaTeX Template for CV/Resume
 % https://github.com/posquit0/Awesome-CV
 
-% Variant entry points may define this before loading the shared document.
-\providecommand{\cvvariant}{microagi}
 \providecommand{\cvfontpath}{fonts/}
 
 %%%%%%%%% CUSTOMIZATION %%%%%%%%%%%%%%
@@ -55,12 +53,10 @@
 % built-in padding so the rendered gap stays visually consistent.
 \newcommand{\cvtitlecontentspacing}{\vspace{1.5mm}}
 \input{resume/facts.tex}
-\input{resume/variants.tex}
+\input{resume/profile.tex}
 %%%%%%%%%  END CUSTOMIZATION %%%%%%%%%%%%%
 
-% Page geometry and typography. The longer Meta variant uses the same visual
-% system with slightly tighter body rhythm; all existing variants retain their
-% original dimensions.
+% Page geometry and typography.
 \ifCVCompact
   \geometry{left=1.4cm, top=.7cm, right=1.4cm, bottom=1cm}
   \renewcommand*{\headerfirstnamestyle}[1]{{\fontsize{27.5pt}{1em}\headerfontlight\color{graytext}#1}}

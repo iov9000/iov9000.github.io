@@ -3,6 +3,13 @@ dist/
 .astro/
 artifacts/
 
+# Local CV applications, builds, and supporting material
+/applications/
+/cv/
+/scripts/validate_cv.sh
+/src/tex/cv_*.tex
+/src/tex/resume/*.local.tex
+
 # Generated CV outputs and local LaTeX intermediates
 static/uploads/resume.pdf
 src/tex/*.aux
