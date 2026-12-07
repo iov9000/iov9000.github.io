@@ -31,40 +31,17 @@ npm run preview
 
 ## CV builds
 
-The CV sources require XeLaTeX. Build the public CV and all private role-specific
-artifacts with:
-
-```sh
-npm run build:cv
-```
-
-The public CV uses the microAGI research scientist version and is written to
-`static/uploads/resume.pdf`. `make cv-microagi` also saves a named copy to
-`artifacts/cv/`. Employer-specific PDFs are written to the same gitignored
-directory outside `static/` and the deployed `dist/` directory.
-
-Build either output independently with:
+Build the public CV with XeLaTeX:
 
 ```sh
 npm run build:cv:default
-npm run build:cv:targets
-npm run build:cv:openai
-npm run build:cv:meta
-npm run build:cv:odyssey
 ```
 
-The Makefile also exposes one deterministic target per role: `cv-openai`,
-`cv-apple-posttraining`, `cv-apple-posttraining-rs`, `cv-anthropic`,
-`cv-odyssey`, `cv-normal`, and `cv-meta`. Odyssey uses one consolidated CV at
-`artifacts/cv/Ivan_Ovinnikov_CV_Odyssey.pdf`; the four former Odyssey commands
-are compatibility aliases for that same artifact. `cv-default-legacy` builds
-the earlier CV that predates Predictive Safety Curricula.
+The build writes `static/uploads/resume.pdf`, which the website serves at
+`/uploads/resume.pdf`. GitHub Pages compiles this CV from `src/tex/resume.tex`.
 
-Run the repeatable one-page and ATS text-extraction checks with:
-
-```sh
-make cv-validate
-```
+Local variants use ignored LaTeX entry points and `cv/Makefile.local` for their
+build targets. Keep their PDFs and archived copies in `artifacts/cv/`.
 
 ## Content
 

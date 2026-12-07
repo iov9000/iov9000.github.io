@@ -1,7 +1,7 @@
 % Content and layout settings for the website CV.
 
-\newcommand{\CVHeadline}{RESEARCH SCIENTIST {\enskip\cdotp\enskip} REINFORCEMENT LEARNING {\enskip\cdotp\enskip} ADAPTIVE DATA ALLOCATION {\enskip\cdotp\enskip} ROBOT LEARNING}
-\newcommand{\CVSummary}{Research scientist specializing in reinforcement learning, imitation learning, and reward learning, with a focus on adaptive experience allocation, policy optimization, and generalization under distribution shift. I combine principled algorithm development with large-scale GPU experimentation and rigorous empirical evaluation, spanning foundation model post-training and sim-to-real robotic learning.}
+\newcommand{\CVHeadline}{RESEARCH SCIENTIST {\enskip\cdotp\enskip} REINFORCEMENT LEARNING {\enskip\cdotp\enskip} REWARD LEARNING {\enskip\cdotp\enskip} ADAPTIVE DATA ALLOCATION}
+\newcommand{\CVSummary}{Research scientist specializing in reinforcement learning, imitation learning, and reward learning, with a focus on adaptive experience allocation, policy optimization, and generalization under distribution shift. I combine mathematical analysis, algorithm development, and large-scale GPU experimentation across foundation model post-training and sim-to-real robot learning.}
 \newcommand{\CVFirstName}{Ivan}
 \newcommand{\CVLastName}{Ovinnikov}
 \newcommand{\CVHomepageURL}{https://ovinnikov.com}
@@ -11,38 +11,40 @@
 \newcommand{\CVDisneyOrganization}{Disney Research Zürich}
 
 \newcommand{\CVAnyOne}{Originated and led \PSCShortName{} from research to deployment. A distributional safety critic prioritizes rare, high-risk conditions, reducing undesired shank contacts by \PSCRelativeResult{} in repeated \mbox{ANYmal-D} hardware evaluations.}
-\newcommand{\CVAnyTwo}{Developed and deployed PPO locomotion policies for industrial quadrupeds, including privileged teacher–student distillation, sim-to-real evaluation, and hardware validation.}
-\newcommand{\CVAnyThree}{Developed GPU-parallel RL training environments and reproducible evaluation pipelines in IsaacLab, including randomized task conditions, rare-event robustness studies, and multi-seed policy comparisons.}
+\newcommand{\CVAnyTwo}{Trained and deployed PPO policies for industrial quadrupeds using privileged teacher–student distillation and sim-to-real hardware validation.}
+\newcommand{\CVAnyThree}{Built GPU-parallel IsaacLab environments and reproducible multi-seed evaluation pipelines for rare-event robustness.}
 \newcommand{\CVAnyFour}{Secured and led a EuroHPC allocation of \EuroHPCAllocation{} for RL robustness and curriculum learning.}
-\newcommand{\CVAnyFive}{Developing shared visual feature extraction using frozen DINOv3 and DeFM encoders for navigation and locomotion policies.}
+\newcommand{\CVAnyFive}{}
 \newcommand{\CVAnySix}{}
 
 \newcommand{\CVETHOne}{Developed inverse-RL methods for learning causally invariant reward functions from heterogeneous demonstrations across environment and dynamics shifts (CI-IRL).}
-\newcommand{\CVETHTwo}{Developed generalized sliced-Wasserstein distribution-matching objectives for imitation learning under dynamics variation (SWIL).}
-\newcommand{\CVETHThree}{Designed and implemented an arthroscopic navigation and manipulation RL benchmark, including simulation environments, task definitions, learning from human demonstrations, and policy evaluation.}
+\newcommand{\CVETHTwo}{Developed discriminator-free Sliced Wasserstein Imitation Learning (SWIL), using sliced optimal transport potentials to match expert and policy occupancies.}
+\newcommand{\CVETHThree}{Built an arthroscopic surgery RL benchmark for navigation and manipulation with simulation, human demonstrations, and policy evaluation.}
 \newcommand{\CVETHFour}{}
 
-\newcommand{\CVDisneyOne}{Extended sequence-to-sequence models with structured variational inference and explored hyperbolic Wasserstein autoencoders for hierarchical representations.}
+\newcommand{\CVDisneyOne}{Extended sequence-to-sequence models with structured variational inference and studied hyperbolic Wasserstein autoencoders.}
 \newcommand{\CVDisneyTwo}{}
 
-\newcommand{\CVSkillOneLabel}{Learning methods}
-\newcommand{\CVSkillOne}{PPO \;\textbar\; GRPO \;\textbar\; RLVR \;\textbar\; curriculum learning \;\textbar\; imitation learning \;\textbar\; policy distillation}
-\newcommand{\CVSkillTwoLabel}{Generative \& visual models}
-\newcommand{\CVSkillTwo}{Flow matching \;\textbar\; diffusion models \;\textbar\; vision encoders}
-\newcommand{\CVSkillThreeLabel}{Software \& compute}
-\newcommand{\CVSkillThree}{Python \;\textbar\; C++ \;\textbar\; PyTorch \;\textbar\; JAX \;\textbar\; GPU-parallel training}
-\newcommand{\CVSkillFourLabel}{Robotics}
-\newcommand{\CVSkillFour}{Isaac Sim/IsaacLab \;\textbar\; MuJoCo \;\textbar\; ROS \;\textbar\; sim-to-real}
+\newcommand{\CVSkillOneLabel}{Reinforcement learning}
+\newcommand{\CVSkillOne}{PPO, SAC, GRPO, RLVR, curriculum learning}
+\newcommand{\CVSkillTwoLabel}{Reward \& imitation learning}
+\newcommand{\CVSkillTwo}{IRL, DPO, GAIL, optimal transport, robust reward estimation}
+\newcommand{\CVSkillThreeLabel}{Foundation models}
+\newcommand{\CVSkillThree}{LLM post-training, LoRA, diffusion models, flow matching}
+\newcommand{\CVSkillFourLabel}{Software \& compute}
+\newcommand{\CVSkillFour}{Python, C++, PyTorch, JAX, GPU-parallel training}
 
 \newcommand{\CVPublicationOne}{\PSCPublication}
-\newcommand{\CVPublicationTwo}{\FASTRLPublication}
-\newcommand{\CVPublicationThree}{\href{https://arxiv.org/abs/2409.08012}{\CIRLPublication}}
-\newcommand{\CVPublicationFour}{I. Ovinnikov, A. Terenin, and J. M. Buhmann. ``Imitation Learning using Generalized Sliced Wasserstein Distances.'' \textit{TMLR, under review}.}
-\newcommand{\CVPublicationFive}{\href{https://arxiv.org/abs/1901.01427}{\WAEPublication}}
+\newcommand{\CVPublicationTwo}{I. Ovinnikov. ``When Reward Variance Misleads: Separating Verifier Noise from Learning Signal in RLVR.'' \textit{Manuscript}, 2026.}
+\newcommand{\CVPublicationThree}{I. Ovinnikov. ``When Reward Equivalence Breaks Robust Reward Learning.'' \textit{Manuscript}, 2026.}
+\newcommand{\CVPublicationFour}{I. Ovinnikov, A. Terenin, and J. M. Buhmann. ``Sliced Wasserstein Imitation Learning.'' \textit{TMLR, under review}.}
+\newcommand{\CVPublicationFive}{\href{https://arxiv.org/abs/2409.08012}{\CIRLPublication}}
+\newcommand{\CVPublicationSix}{\FASTRLPublication}
+\newcommand{\CVPublicationSeven}{\href{https://arxiv.org/abs/1901.01427}{\WAEPublication}}
 \newcommand{\CVResearchSectionTitle}{Selected Research}
 \newcommand{\CVPublicationParskip}{1pt}
-\newcommand{\CVProgrammingLabel}{Evaluation}
-\newcommand{\CVProgrammingSkills}{Controlled ablations \;\textbar\; held-out evaluation \;\textbar\; multi-seed experiments}
+\newcommand{\CVProgrammingLabel}{Robotics \& simulation}
+\newcommand{\CVProgrammingSkills}{IsaacLab, Isaac Sim, MuJoCo, ROS, sim-to-real}
 \newcommand{\CVBottomMargin}{.9cm}
 \newcommand{\CVInterSectionSpace}{-2mm}
 \newcommand{\CVAfterExperienceSpace}{-6mm}
@@ -61,6 +63,7 @@
 \newif\ifCVLegacyOrder
 \CVLegacyOrderfalse
 
-\newcommand{\CVIndependentTitle}{RL Post-Training}
-\newcommand{\CVIndependentResearch}{Investigated adaptive task allocation and verifier feedback in GRPO-based LLM post-training through controlled experiments on learning efficiency, generalization, and reward exploitation.}
-\newcommand{\CVIndependentResearchTwo}{Investigating online RL post-training of SmolVLA’s flow-matching action expert in LIBERO, with an emphasis on adaptive rollout allocation.}
+\newcommand{\CVIndependentTitle}{Reinforcement Learning \& Foundation Models}
+\newcommand{\CVIndependentResearch}{Developed noise-aware rollout allocation for GRPO, deriving unbiased estimators that separate verifier stochasticity from completion-dependent reward signal.}
+\newcommand{\CVIndependentResearchTwo}{Reduced LLM judge calls by 43.8\% at matched wall-clock time in five-seed \mbox{Qwen2.5-1.5B} RLVR experiments, supported by 180 controlled Transformer runs.}
+\newcommand{\CVIndependentResearchThree}{Derived exact reward identifiability conditions under heterogeneous preference corruption and developed robust reward estimators for multi-source inverse RL and LLM preference learning.}
